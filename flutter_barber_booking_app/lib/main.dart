@@ -15,26 +15,27 @@ void main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+    class MyApp extends StatelessWidget {
+      const MyApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    AuthBloc authBloc = AuthBloc();
+      @override
+      Widget build(BuildContext context) {
+        AuthBloc authBloc = AuthBloc();
 
-    return BlocProvider(
-      // checking user is authenticated or not
-      create: (context) => authBloc..add(CheckUserAuthenticatedOrNot()),
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: BlocConsumer<AuthBloc, AuthState>(
-          bloc: authBloc,
-          builder: (context, state) {
-            print(state);
-            // Unauthenticated -> auth page (login/register)
-            if (state is Unauthenticated || state is AuthInitial) {
-              return const AuthMiddlewarePage();
-            }
+        return BlocProvider(
+          // checking user is authenticated or not
+          create: (context) => AuthBloc()..add(CheckUserAuthenticatedOrNot()),
+          
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: BlocConsumer<AuthBloc, AuthState>(
+            // bloc: authBloc,
+            builder: (context, state) {
+              print(state);
+              // Unauthenticated -> auth page (login/register)
+              if (state is Unauthenticated || state is AuthInitial) {
+                return const AuthMiddlewarePage();
+              }
 
             // authenticated -> home page
             if (state is Authenticated) {

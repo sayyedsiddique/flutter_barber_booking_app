@@ -85,6 +85,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(AuthLoadingState());
       final authRepo = FirebaseAuthRepo();
       final AppUserModals? user = await authRepo.getCurrentUser();
+      print("user $user");
 
       if (user != null) {
         print("✅ User is authenticated: ${user.email}");
